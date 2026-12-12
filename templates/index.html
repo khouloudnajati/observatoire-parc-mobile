@@ -1,0 +1,1385 @@
+
+<!doctype html>
+<html lang="fr">
+<head>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Observatoire du parc mobile</title>
+
+<style>
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #f1f5f7;
+    font: 16px system-ui;
+    color: #14283a;
+}
+
+header {
+    background: #102d42;
+    color: white;
+    padding: 34px max(5vw, 20px);
+}
+
+h1, h2, p {
+    margin: 0 0 12px;
+}
+
+h1 {
+    font-size: clamp(30px, 4vw, 46px);
+}
+
+h2 {
+    font-size: 21px;
+}
+
+header a {
+    color: #9de9df;
+}
+
+main {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 24px 20px;
+}
+
+section {
+    background: white;
+    border: 1px solid #d8e3e8;
+    border-radius: 14px;
+    padding: 20px;
+    margin-bottom: 16px;
+    overflow: auto;
+}
+
+button {
+    font: inherit;
+    font-weight: 650;
+    border: 0;
+    border-radius: 8px;
+    background: #00675d;
+    color: white;
+    padding: 10px 16px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #00534b;
+}
+
+button:disabled {
+    opacity: .65;
+    cursor: not-allowed;
+}
+
+#status {
+    display: inline-block;
+    margin: 0 0 0 12px;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fit, minmax(190px, 1fr));
+    gap: 12px;
+}
+
+.cards div {
+    padding: 14px;
+    background: #edf7f6;
+    border-radius: 8px;
+}
+
+.cards strong {
+    display: block;
+    font-size: 23px;
+    margin-top: 3px;
+}
+
+table {
+    border-collapse: collapse;
+    width: 100%;
+    min-width: 480px;
+    text-align: left;
+}
+
+td, th {
+    border-bottom: 1px solid #e2eaf0;
+    padding: 8px 10px;
+}
+
+th {
+    background: #edf3f7;
+}
+
+canvas {
+    width: 100%;
+    height: auto;
+}
+
+details {
+    margin-top: 14px;
+}
+
+summary {
+    cursor: pointer;
+}
+
+small {
+    color: #445c70;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+/* FORMULAIRE DE PREVISION */
+
+.simulation-form {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fit, minmax(220px, 1fr));
+    gap: 16px;
+    margin: 20px 0;
+}
+
+.simulation-form label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.simulation-form select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #b8cbd5;
+    border-radius: 8px;
+    background: white;
+    color: #14283a;
+    font: inherit;
+}
+
+.simulation-form select:focus {
+    outline: 2px solid #00675d;
+    border-color: #00675d;
+}
+
+#prediction-result {
+    background: #edf7f6;
+    padding: 20px;
+    border-radius: 10px;
+    margin-top: 18px;
+    color: #00675d;
+}
+
+#prediction-result strong {
+    display: block;
+    font-size: 32px;
+    margin: 10px 0;
+}
+
+.info {
+    background: #edf3f7;
+    padding: 12px;
+    border-radius: 8px;
+    margin-top: 12px;
+}
+
+footer {
+    text-align: center;
+    padding: 20px;
+    color: #445c70;
+    font-size: 14px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+    <h1>Observatoire du parc mobile</h1>
+
+    <p>
+        Suivi trimestriel et prévision nationale
+        avec Apache Spark
+    </p>
+
+    <a href="{{ fiche }}"
+       target="_blank"
+       rel="noopener noreferrer">
+
+        Source officielle · ANRT / data.gov.ma
+
+    </a>
+
+</header>
+
+<main>
+
+<!-- LANCEMENT DU PIPELINE -->
+
+<section>
+
+    <button id="run">
+        Lancer le pipeline Spark
+    </button>
+
+    <p id="status" role="status">
+        Prêt à exécuter.
+    </p>
+
+    <details id="flux" open hidden>
+
+        <summary>
+            Progression du flux simulé
+        </summary>
+
+        <table>
+
+            <thead>
+                <tr>
+                    <th>Micro-lot</th>
+                    <th>Lignes lues</th>
+                    <th>Cumul valide</th>
+                    <th>Dernier trimestre</th>
+                </tr>
+            </thead>
+
+            <tbody id="lots"></tbody>
+
+        </table>
+
+    </details>
+
+</section>
+
+
+<!-- RESULTATS -->
+
+<div id="results" hidden>
+
+    <!-- INDICATEURS NATIONAUX -->
+
+    <section>
+
+        <h2>Indicateurs nationaux</h2>
+
+        <div class="cards" id="cards"></div>
+
+    </section>
+
+
+    <!-- HISTORIQUE -->
+
+    <section>
+
+        <h2>Historique du parc mobile</h2>
+
+        <canvas id="chart"
+                width="1000"
+                height="290"
+                aria-label="Évolution du parc mobile"
+                role="img">
+        </canvas>
+
+        <details>
+
+            <summary>
+                Voir les agrégations annuelles Spark SQL
+            </summary>
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>Année</th>
+                        <th>Trimestres</th>
+                        <th>Parc moyen (milliers)</th>
+                        <th>Dernier parc (milliers)</th>
+                    </tr>
+                </thead>
+
+                <tbody id="annual"></tbody>
+
+            </table>
+
+        </details>
+
+    </section>
+
+
+    <!-- EVALUATION -->
+
+    <section>
+
+        <h2>Évaluation de la prévision</h2>
+
+        <p id="evaluation"></p>
+
+        <table>
+
+            <thead>
+                <tr>
+                    <th>Méthode</th>
+                    <th>MAE validation</th>
+                    <th>MAE test</th>
+                    <th>RMSE test</th>
+                </tr>
+            </thead>
+
+            <tbody id="scores"></tbody>
+
+        </table>
+
+        <small>
+            Toutes les métriques sont exprimées
+            en milliers de lignes.
+        </small>
+
+        <details>
+
+            <summary>
+                Voir les prévisions du jeu de test
+            </summary>
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>Trimestre cible</th>
+                        <th>Observé</th>
+                        <th>Régression</th>
+                        <th>Persistance</th>
+                        <th>Saisonnier</th>
+                    </tr>
+                </thead>
+
+                <tbody id="test"></tbody>
+
+            </table>
+
+            <small>
+                Valeurs en milliers de lignes.
+            </small>
+
+        </details>
+
+    </section>
+
+
+    <!-- PREVISION INTERACTIVE -->
+
+    <section id="simulation">
+
+        <h2>Prévision interactive du parc mobile</h2>
+
+        <p>
+            Sélectionnez l'année et le trimestre souhaités
+            pour estimer le nombre de lignes mobiles au Maroc.
+        </p>
+
+        <div class="info">
+
+            Dernière période observée :
+
+            <strong id="derniere-periode"></strong>
+
+            <br>
+
+            Modèle : Régression linéaire Spark MLlib
+
+        </div>
+
+        <form id="simulation-form">
+
+            <div class="simulation-form">
+
+                <div>
+
+                    <label for="annee-cible">
+                        Année
+                    </label>
+
+                    <select id="annee-cible" required>
+                    </select>
+
+                </div>
+
+                <div>
+
+                    <label for="trimestre-cible">
+                        Trimestre
+                    </label>
+
+                    <select id="trimestre-cible" required>
+                    </select>
+
+                </div>
+
+            </div>
+
+            <button id="predict-btn" type="submit">
+
+                Calculer la prévision
+
+            </button>
+
+        </form>
+
+
+        <!-- RESULTAT DE LA PREVISION -->
+
+        <div id="prediction-result"
+             role="status"
+             hidden>
+
+            <p id="prediction-label"></p>
+
+            <strong id="prediction-value"></strong>
+
+            <p id="prediction-variation"></p>
+
+            <small id="prediction-model"></small>
+
+        </div>
+
+
+        <!-- PREVISIONS INTERMEDIAIRES -->
+
+        <div id="prediction-details" hidden>
+
+            <h2 style="margin-top:20px">
+
+                Évolution prévisionnelle
+
+            </h2>
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>Période</th>
+                        <th>Parc estimé (millions)</th>
+                        <th>Variation trimestrielle</th>
+                    </tr>
+                </thead>
+
+                <tbody id="future-table"></tbody>
+
+            </table>
+
+        </div>
+
+        <div class="info">
+
+            <small>
+
+                Les données historiques sont récupérées
+                automatiquement par l'application.
+
+                Les prévisions sont des estimations.
+                Leur incertitude augmente lorsque
+                la période choisie est éloignée.
+
+            </small>
+
+        </div>
+
+    </section>
+
+</div>
+
+</main>
+
+
+<footer>
+
+    Observatoire du parc mobile au Maroc
+
+    · Apache Spark · ANRT
+
+    <br>
+
+    Réalisé par Khouloud Najati et Yasmine Ayat
+
+    <br>
+
+    EMSI — 5e année IA & Data
+
+</footer>
+
+
+<script>
+
+const el = id => document.getElementById(id);
+
+const labels = {
+
+    regression:
+        'Régression linéaire Spark MLlib',
+
+    persistance:
+        'Persistance (dernier trimestre)',
+
+    saisonnier:
+        'Saisonnier (même trimestre de l’année précédente)'
+
+};
+
+const fmt = (n, digits = 1) =>
+
+    new Intl.NumberFormat('fr-FR', {
+
+        maximumFractionDigits: digits
+
+    }).format(n);
+
+const models = Object.keys(labels);
+
+let simulationBusy = false;
+
+let dernierIndice = null;
+
+let periodesDisponibles = [];
+
+
+// ==========================================
+// AFFICHAGE DES TABLEAUX
+// ==========================================
+
+function table(id, rows) {
+
+    el(id).replaceChildren(
+
+        ...rows.map(values => {
+
+            const row = document.createElement('tr');
+
+            for (const value of values) {
+
+                row.insertCell().textContent = value;
+
+            }
+
+            return row;
+
+        })
+
+    );
+
+}
+
+
+// ==========================================
+// GRAPHIQUE HISTORIQUE
+// ==========================================
+
+function draw(series) {
+
+    if (!series.length) return;
+
+    const ctx = el('chart').getContext('2d');
+
+    const left = 72;
+
+    const top = 34;
+
+    const width = 900;
+
+    const height = 206;
+
+    const min = series[0].indice;
+
+    const max = series.at(-1).indice;
+
+    const ceiling = Math.ceil(
+
+        Math.max(...series.map(r => r.total))
+
+        / 10000
+
+    ) * 10000;
+
+    const x = i =>
+
+        left + (i - min) /
+
+        Math.max(1, max - min) * width;
+
+    const y = n =>
+
+        top + height * (1 - n / ceiling);
+
+    ctx.clearRect(0, 0, 1000, 290);
+
+    ctx.font = '15px system-ui';
+
+    ctx.fillStyle = '#314f64';
+
+    ctx.fillText('Millions de lignes', 14, 20);
+
+    for (let n = 0; n <= ceiling; n += 10000) {
+
+        ctx.strokeStyle = '#dbe5eb';
+
+        ctx.lineWidth = 1;
+
+        ctx.beginPath();
+
+        ctx.moveTo(left, y(n));
+
+        ctx.lineTo(left + width, y(n));
+
+        ctx.stroke();
+
+        ctx.fillText(n / 1000, 28, y(n) + 5);
+
+    }
+
+    for (const row of series.filter(
+
+        r => r.indice % 4 === 0
+
+        && (r.indice / 4) % 4 === 2
+
+    )) {
+
+        ctx.fillText(
+
+            row.periode.slice(-4),
+
+            x(row.indice) - 16,
+
+            265
+
+        );
+
+    }
+
+    ctx.strokeStyle = '#007d72';
+
+    ctx.lineWidth = 3;
+
+    ctx.beginPath();
+
+    series.forEach((r, i) =>
+
+        i
+
+        ? ctx.lineTo(x(r.indice), y(r.total))
+
+        : ctx.moveTo(x(r.indice), y(r.total))
+
+    );
+
+    ctx.stroke();
+
+}
+
+
+// ==========================================
+// CONVERSION INDICE VERS PERIODE
+// ==========================================
+
+function nomPeriode(indice) {
+
+    const annee = Math.floor(indice / 4);
+
+    const trimestre = indice % 4 + 1;
+
+    return 'T' + trimestre + '-' + annee;
+
+}
+
+
+// ==========================================
+// MASQUER LES ANCIENNES PREVISIONS
+// ==========================================
+
+function masquerPrediction() {
+
+    el('prediction-result').hidden = true;
+
+    el('prediction-details').hidden = true;
+
+}
+
+
+// ==========================================
+// SELECTION DES TRIMESTRES
+// ==========================================
+
+function actualiserTrimestres() {
+
+    const annee = Number(
+
+        el('annee-cible').value
+
+    );
+
+    const trimestres = periodesDisponibles
+
+        .filter(p => p.annee === annee);
+
+    const noms = {
+
+        1: 'T1 — Janvier à mars',
+
+        2: 'T2 — Avril à juin',
+
+        3: 'T3 — Juillet à septembre',
+
+        4: 'T4 — Octobre à décembre'
+
+    };
+
+    el('trimestre-cible').replaceChildren(
+
+        ...trimestres.map(p =>
+
+            new Option(
+
+                noms[p.trimestre],
+
+                p.trimestre
+
+            )
+
+        )
+
+    );
+
+    masquerPrediction();
+
+}
+
+el('annee-cible').onchange = actualiserTrimestres;
+
+el('trimestre-cible').onchange = masquerPrediction;
+
+
+// ==========================================
+// INITIALISATION DES PERIODES FUTURES
+// ==========================================
+
+function initialiserPeriodes(latest) {
+
+    el('derniere-periode').textContent =
+
+        latest.periode;
+
+    if (dernierIndice === latest.indice) {
+
+        return;
+
+    }
+
+    dernierIndice = latest.indice;
+
+    periodesDisponibles = [];
+
+    // Prévoir les quatre prochains trimestres
+
+    for (let i = 1; i <= 4; i++) {
+
+        const indice = dernierIndice + i;
+
+        periodesDisponibles.push({
+
+            indice: indice,
+
+            annee: Math.floor(indice / 4),
+
+            trimestre: indice % 4 + 1
+
+        });
+
+    }
+
+    const annees = [
+
+        ...new Set(
+
+            periodesDisponibles.map(p => p.annee)
+
+        )
+
+    ];
+
+    el('annee-cible').replaceChildren(
+
+        ...annees.map(a => new Option(a, a))
+
+    );
+
+    actualiserTrimestres();
+
+}
+
+
+// ==========================================
+// AFFICHAGE DES RESULTATS
+// ==========================================
+
+function render(r) {
+
+    const latest = r.serie.at(-1);
+
+    el('cards').replaceChildren(
+
+        ...[
+
+            [
+                'Parc observé · ' + latest.periode,
+
+                fmt(latest.total / 1000, 3) + ' M'
+            ],
+
+            [
+                'Prévision · ' + r.trimestre_prevu,
+
+                fmt(r.forecast / 1000, 3) + ' M'
+            ],
+
+            [
+                'Pénétration · ' + latest.periode,
+
+                fmt(latest.penetration_pct, 2) + ' %'
+            ],
+
+            [
+                'Trimestres valides',
+
+                fmt(r.valides, 0)
+            ]
+
+        ].map(([label, value]) => {
+
+            const card = document.createElement('div');
+
+            const number = document.createElement('strong');
+
+            number.textContent = value;
+
+            card.append(label, number);
+
+            return card;
+
+        })
+
+    );
+
+    el('evaluation').textContent =
+
+        r.entrainement +
+
+        ' exemples d’entraînement et ' +
+
+        r.effectif_test +
+
+        ' trimestres cibles de test. ' +
+
+        'Méthode retenue selon la MAE de validation ' +
+
+        '(8 trimestres avant le test) : ' +
+
+        labels[r.meilleur] + '.';
+
+    table(
+
+        'annual',
+
+        r.annuel.map(a => [
+
+            a.annee,
+
+            a.trimestres,
+
+            fmt(a.parc_moyen),
+
+            fmt(a.dernier_parc)
+
+        ])
+
+    );
+
+    table(
+
+        'scores',
+
+        models.map(m => [
+
+            labels[m],
+
+            r.validation_mae
+                ? fmt(r.validation_mae[m])
+                : '—',
+
+            fmt(r.metriques[m].mae),
+
+            fmt(r.metriques[m].rmse)
+
+        ])
+
+    );
+
+    table(
+
+        'test',
+
+        r.test.map(t => [
+
+            t.cible,
+
+            ...[
+
+                t.label,
+
+                t.prediction,
+
+                t.total,
+
+                t.base_saison
+
+            ].map(n => fmt(n))
+
+        ])
+
+    );
+
+    el('results').hidden = false;
+
+    draw(r.serie);
+
+    initialiserPeriodes(latest);
+
+}
+
+
+// ==========================================
+// ACTUALISATION DE L'ETAT
+// ==========================================
+
+async function refresh() {
+
+    try {
+
+        const response = await fetch('/etat');
+
+        if (!response.ok) {
+
+            throw Error('État indisponible');
+
+        }
+
+        const s = await response.json();
+
+        el('run').disabled =
+
+            s.statut === 'en_cours' ||
+
+            s.statut === 'simulation' ||
+
+            simulationBusy;
+
+        el('predict-btn').disabled =
+
+            s.statut !== 'termine' ||
+
+            simulationBusy;
+
+        el('annee-cible').disabled =
+
+            s.statut !== 'termine' ||
+
+            simulationBusy;
+
+        el('trimestre-cible').disabled =
+
+            s.statut !== 'termine' ||
+
+            simulationBusy;
+
+        el('status').textContent = {
+
+            pret: 'Prêt à exécuter.',
+
+            en_cours: 'Spark traite les données…',
+
+            termine: 'Traitement terminé.',
+
+            simulation: 'Prévision Spark en cours…',
+
+            erreur: s.erreur
+
+        }[s.statut];
+
+        table(
+
+            'lots',
+
+            s.lots.map(l => [
+
+                l.lot,
+
+                l.lignes_lues,
+
+                l.cumul_valide,
+
+                l.dernier_trimestre
+
+            ])
+
+        );
+
+        el('flux').hidden = !s.lots.length;
+
+        el('results').hidden = !s.resultats;
+
+        if (s.resultats) {
+
+            render(s.resultats);
+
+        } else {
+
+            dernierIndice = null;
+
+        }
+
+    } catch (error) {
+
+        el('status').textContent = error.message;
+
+        el('run').disabled = simulationBusy;
+
+        el('predict-btn').disabled = true;
+
+    }
+
+}
+
+
+// ==========================================
+// LANCEMENT DU PIPELINE
+// ==========================================
+
+el('run').onclick = async () => {
+
+    if (simulationBusy) return;
+
+    el('run').disabled = true;
+
+    try {
+
+        const response = await fetch(
+
+            '/executer',
+
+            { method: 'POST' }
+
+        );
+
+        if (!response.ok) {
+
+            throw Error(
+
+                'Pipeline déjà en cours ou indisponible.'
+
+            );
+
+        }
+
+        dernierIndice = null;
+
+        masquerPrediction();
+
+        await refresh();
+
+    } catch (error) {
+
+        el('status').textContent = error.message;
+
+        el('run').disabled = false;
+
+    }
+
+};
+
+
+// ==========================================
+// PREVISION INTERACTIVE PAR PERIODE
+// ==========================================
+
+el('simulation-form').onsubmit = async event => {
+
+    event.preventDefault();
+
+    if (simulationBusy) return;
+
+    simulationBusy = true;
+
+    el('predict-btn').disabled = true;
+
+    el('run').disabled = true;
+
+    el('annee-cible').disabled = true;
+
+    el('trimestre-cible').disabled = true;
+
+    el('prediction-result').hidden = false;
+
+    el('prediction-details').hidden = true;
+
+    el('prediction-label').textContent =
+
+        'Calcul avec Spark MLlib…';
+
+    el('prediction-value').textContent = '';
+
+    el('prediction-variation').textContent = '';
+
+    el('prediction-model').textContent = '';
+
+    try {
+
+        // Récupération automatique de l'historique
+
+        const response = await fetch('/etat');
+
+        if (!response.ok) {
+
+            throw Error('État indisponible.');
+
+        }
+
+        const etat = await response.json();
+
+        if (etat.statut !== 'termine') {
+
+            throw Error(
+
+                'Veuillez terminer le pipeline Spark.'
+
+            );
+
+        }
+
+        const historique = {};
+
+        for (const ligne of etat.resultats.serie) {
+
+            historique[ligne.indice] =
+
+                ligne.total / 1000;
+
+        }
+
+        const dernier =
+
+            etat.resultats.serie.at(-1).indice;
+
+        // Période choisie par l'utilisateur
+
+        const annee = Number(
+
+            el('annee-cible').value
+
+        );
+
+        const trimestre = Number(
+
+            el('trimestre-cible').value
+
+        );
+
+        const cible =
+
+            annee * 4 + trimestre - 1;
+
+        if (cible <= dernier || cible > dernier + 4) {
+
+            throw Error('Période non disponible.');
+
+        }
+
+        const previsions = [];
+
+        // Prévision récursive
+
+        for (let i = dernier + 1; i <= cible; i++) {
+
+            el('prediction-label').textContent =
+
+                'Calcul de ' + nomPeriode(i) +
+
+                ' avec Spark MLlib…';
+
+            const valeurs = {
+
+                total: historique[i - 1],
+
+                precedent: historique[i - 2],
+
+                saison: historique[i - 4]
+
+            };
+
+            if (!Object.values(valeurs).every(
+
+                v => Number.isFinite(v) && v > 0
+
+            )) {
+
+                throw Error(
+
+                    'Historique insuffisant.'
+
+                );
+
+            }
+
+            // Appel de l'API Flask existante
+
+            const reponse = await fetch('/predict', {
+
+                method: 'POST',
+
+                headers: {
+
+                    'Content-Type': 'application/json'
+
+                },
+
+                body: JSON.stringify(valeurs)
+
+            });
+
+            const data = await reponse.json();
+
+            if (!reponse.ok) {
+
+                throw Error(
+
+                    data.erreur || 'Erreur de prévision.'
+
+                );
+
+            }
+
+            if (
+
+                !Number.isFinite(data.prediction)
+
+                || data.prediction <= 0
+
+            ) {
+
+                throw Error('Prévision invalide.');
+
+            }
+
+            // Réutilisation de la prévision
+
+            historique[i] = data.prediction;
+
+            const variation =
+
+                (historique[i] - historique[i - 1])
+
+                / historique[i - 1] * 100;
+
+            previsions.push([
+
+                nomPeriode(i),
+
+                fmt(historique[i], 3),
+
+                (variation > 0 ? '+' : '') +
+
+                fmt(variation, 2) + ' %'
+
+            ]);
+
+        }
+
+        // Résultat de la période demandée
+
+        const prediction = historique[cible];
+
+        const variationTotale =
+
+            (prediction - historique[dernier])
+
+            / historique[dernier] * 100;
+
+        el('prediction-label').textContent =
+
+            'Prévision pour ' + nomPeriode(cible);
+
+        el('prediction-value').textContent =
+
+            fmt(prediction, 3) +
+
+            ' millions de lignes mobiles';
+
+        el('prediction-variation').textContent =
+
+            'Variation par rapport au dernier trimestre observé : ' +
+
+            (variationTotale > 0 ? '+' : '') +
+
+            fmt(variationTotale, 2) + ' %';
+
+        el('prediction-model').textContent =
+
+            'Modèle : Régression linéaire Spark MLlib';
+
+        // Tableau des prévisions successives
+
+        table('future-table', previsions);
+
+        el('prediction-details').hidden = false;
+
+    } catch (error) {
+
+        el('prediction-label').textContent =
+
+            'Erreur : ' + error.message;
+
+    } finally {
+
+        simulationBusy = false;
+
+        await refresh();
+
+    }
+
+};
+
+
+// ==========================================
+// ACTUALISATION AUTOMATIQUE
+// ==========================================
+
+(async function poll() {
+
+    await refresh();
+
+    setTimeout(poll, 1200);
+
+})();
+
+</script>
+
+</body>
+
+</html>

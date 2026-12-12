@@ -1,0 +1,1183 @@
+{
+  "brut": 83,
+  "valides": 83,
+  "manquants": {
+    "post_iam": 0,
+    "post_medi": 0,
+    "post_wana": 10,
+    "post": 0,
+    "pre_iam": 0,
+    "pre_medi": 0,
+    "pre_wana": 10,
+    "pre": 0,
+    "iam": 0,
+    "medi": 0,
+    "wana": 10,
+    "total": 0,
+    "penetration": 0,
+    "population": 0
+  },
+  "lots": [
+    {
+      "lot": 1,
+      "lignes_lues": 16,
+      "cumul_valide": 16,
+      "dernier_trimestre": "T4-2009"
+    },
+    {
+      "lot": 2,
+      "lignes_lues": 16,
+      "cumul_valide": 32,
+      "dernier_trimestre": "T4-2013"
+    },
+    {
+      "lot": 3,
+      "lignes_lues": 16,
+      "cumul_valide": 48,
+      "dernier_trimestre": "T4-2017"
+    },
+    {
+      "lot": 4,
+      "lignes_lues": 16,
+      "cumul_valide": 64,
+      "dernier_trimestre": "T4-2021"
+    },
+    {
+      "lot": 5,
+      "lignes_lues": 16,
+      "cumul_valide": 80,
+      "dernier_trimestre": "T4-2025"
+    },
+    {
+      "lot": 6,
+      "lignes_lues": 3,
+      "cumul_valide": 83,
+      "dernier_trimestre": "T3-2026"
+    }
+  ],
+  "annuel": [
+    {
+      "annee": 2006,
+      "trimestres": 4,
+      "parc_moyen": 14263.3,
+      "dernier_parc": 16005.0
+    },
+    {
+      "annee": 2007,
+      "trimestres": 4,
+      "parc_moyen": 18495.3,
+      "dernier_parc": 20029.0
+    },
+    {
+      "annee": 2008,
+      "trimestres": 4,
+      "parc_moyen": 21784.5,
+      "dernier_parc": 22816.0
+    },
+    {
+      "annee": 2009,
+      "trimestres": 4,
+      "parc_moyen": 24359.5,
+      "dernier_parc": 25311.0
+    },
+    {
+      "annee": 2010,
+      "trimestres": 4,
+      "parc_moyen": 29352.5,
+      "dernier_parc": 31982.0
+    },
+    {
+      "annee": 2011,
+      "trimestres": 4,
+      "parc_moyen": 35263.5,
+      "dernier_parc": 36554.0
+    },
+    {
+      "annee": 2012,
+      "trimestres": 4,
+      "parc_moyen": 37741.0,
+      "dernier_parc": 39016.0
+    },
+    {
+      "annee": 2013,
+      "trimestres": 4,
+      "parc_moyen": 40814.0,
+      "dernier_parc": 42424.0
+    },
+    {
+      "annee": 2014,
+      "trimestres": 4,
+      "parc_moyen": 43761.8,
+      "dernier_parc": 44115.0
+    },
+    {
+      "annee": 2015,
+      "trimestres": 4,
+      "parc_moyen": 43481.5,
+      "dernier_parc": 43080.0
+    },
+    {
+      "annee": 2016,
+      "trimestres": 4,
+      "parc_moyen": 42089.8,
+      "dernier_parc": 41514.0
+    },
+    {
+      "annee": 2017,
+      "trimestres": 4,
+      "parc_moyen": 43000.8,
+      "dernier_parc": 43916.0
+    },
+    {
+      "annee": 2018,
+      "trimestres": 4,
+      "parc_moyen": 44624.8,
+      "dernier_parc": 44738.0
+    },
+    {
+      "annee": 2019,
+      "trimestres": 4,
+      "parc_moyen": 46028.3,
+      "dernier_parc": 46667.0
+    },
+    {
+      "annee": 2020,
+      "trimestres": 4,
+      "parc_moyen": 47220.8,
+      "dernier_parc": 49421.0
+    },
+    {
+      "annee": 2021,
+      "trimestres": 4,
+      "parc_moyen": 50515.0,
+      "dernier_parc": 51334.0
+    },
+    {
+      "annee": 2022,
+      "trimestres": 4,
+      "parc_moyen": 52593.3,
+      "dernier_parc": 52898.0
+    },
+    {
+      "annee": 2023,
+      "trimestres": 4,
+      "parc_moyen": 55041.3,
+      "dernier_parc": 55873.0
+    },
+    {
+      "annee": 2024,
+      "trimestres": 4,
+      "parc_moyen": 57674.0,
+      "dernier_parc": 58286.0
+    },
+    {
+      "annee": 2025,
+      "trimestres": 4,
+      "parc_moyen": 59117.0,
+      "dernier_parc": 59163.0
+    },
+    {
+      "annee": 2026,
+      "trimestres": 3,
+      "parc_moyen": 59257.7,
+      "dernier_parc": 61657.0
+    }
+  ],
+  "serie": [
+    {
+      "periode": "T1-2006",
+      "indice": 8024,
+      "total": 12904.0,
+      "pre": 12269.0,
+      "post": 636.0,
+      "iam": 8576.0,
+      "medi": 4329.0,
+      "wana": null,
+      "penetration_pct": 43.17
+    },
+    {
+      "periode": "T2-2006",
+      "indice": 8025,
+      "total": 13244.0,
+      "pre": 12583.0,
+      "post": 661.0,
+      "iam": 8924.0,
+      "medi": 4320.0,
+      "wana": null,
+      "penetration_pct": 44.31
+    },
+    {
+      "periode": "T3-2006",
+      "indice": 8026,
+      "total": 14900.0,
+      "pre": 14219.0,
+      "post": 680.0,
+      "iam": 10496.0,
+      "medi": 4403.0,
+      "wana": null,
+      "penetration_pct": 49.85
+    },
+    {
+      "periode": "T4-2006",
+      "indice": 8027,
+      "total": 16005.0,
+      "pre": 15315.0,
+      "post": 690.0,
+      "iam": 10707.0,
+      "medi": 5298.0,
+      "wana": null,
+      "penetration_pct": 53.54
+    },
+    {
+      "periode": "T1-2007",
+      "indice": 8028,
+      "total": 17126.0,
+      "pre": 16410.0,
+      "post": 716.0,
+      "iam": 11372.0,
+      "medi": 5753.0,
+      "wana": null,
+      "penetration_pct": 56.14
+    },
+    {
+      "periode": "T2-2007",
+      "indice": 8029,
+      "total": 17638.0,
+      "pre": 16888.0,
+      "post": 750.0,
+      "iam": 11713.0,
+      "medi": 5925.0,
+      "wana": null,
+      "penetration_pct": 57.82
+    },
+    {
+      "periode": "T3-2007",
+      "indice": 8030,
+      "total": 19188.0,
+      "pre": 18409.0,
+      "post": 779.0,
+      "iam": 12838.0,
+      "medi": 6350.0,
+      "wana": null,
+      "penetration_pct": 62.9
+    },
+    {
+      "periode": "T4-2007",
+      "indice": 8031,
+      "total": 20029.0,
+      "pre": 19229.0,
+      "post": 800.0,
+      "iam": 13327.0,
+      "medi": 6702.0,
+      "wana": null,
+      "penetration_pct": 65.66
+    },
+    {
+      "periode": "T1-2008",
+      "indice": 8032,
+      "total": 20616.0,
+      "pre": 19788.0,
+      "post": 828.0,
+      "iam": 13697.0,
+      "medi": 6919.0,
+      "wana": null,
+      "penetration_pct": 66.85
+    },
+    {
+      "periode": "T2-2008",
+      "indice": 8033,
+      "total": 21412.0,
+      "pre": 20544.0,
+      "post": 868.0,
+      "iam": 14211.0,
+      "medi": 7201.0,
+      "wana": null,
+      "penetration_pct": 69.43
+    },
+    {
+      "periode": "T3-2008",
+      "indice": 8034,
+      "total": 22294.0,
+      "pre": 21410.0,
+      "post": 883.0,
+      "iam": 14629.0,
+      "medi": 7404.0,
+      "wana": 261.0,
+      "penetration_pct": 72.29
+    },
+    {
+      "periode": "T4-2008",
+      "indice": 8035,
+      "total": 22816.0,
+      "pre": 21894.0,
+      "post": 922.0,
+      "iam": 14456.0,
+      "medi": 7925.0,
+      "wana": 435.0,
+      "penetration_pct": 73.98
+    },
+    {
+      "periode": "T1-2009",
+      "indice": 8036,
+      "total": 23516.0,
+      "pre": 22578.0,
+      "post": 938.0,
+      "iam": 14630.0,
+      "medi": 8365.0,
+      "wana": 521.0,
+      "penetration_pct": 75.43
+    },
+    {
+      "periode": "T2-2009",
+      "indice": 8037,
+      "total": 23534.0,
+      "pre": 22556.0,
+      "post": 978.0,
+      "iam": 14288.0,
+      "medi": 8634.0,
+      "wana": 612.0,
+      "penetration_pct": 75.49
+    },
+    {
+      "periode": "T3-2009",
+      "indice": 8038,
+      "total": 25077.0,
+      "pre": 24090.0,
+      "post": 987.0,
+      "iam": 15239.0,
+      "medi": 9209.0,
+      "wana": 629.0,
+      "penetration_pct": 80.44
+    },
+    {
+      "periode": "T4-2009",
+      "indice": 8039,
+      "total": 25311.0,
+      "pre": 24300.0,
+      "post": 1011.0,
+      "iam": 15272.0,
+      "medi": 9434.0,
+      "wana": 604.0,
+      "penetration_pct": 81.18
+    },
+    {
+      "periode": "T1-2010",
+      "indice": 8040,
+      "total": 27046.0,
+      "pre": 26009.0,
+      "post": 1037.0,
+      "iam": 15579.0,
+      "medi": 10178.0,
+      "wana": 1290.0,
+      "penetration_pct": 85.82
+    },
+    {
+      "periode": "T2-2010",
+      "indice": 8041,
+      "total": 27879.0,
+      "pre": 26801.0,
+      "post": 1078.0,
+      "iam": 15900.0,
+      "medi": 10396.0,
+      "wana": 1584.0,
+      "penetration_pct": 88.47
+    },
+    {
+      "periode": "T3-2010",
+      "indice": 8042,
+      "total": 30503.0,
+      "pre": 29377.0,
+      "post": 1126.0,
+      "iam": 16740.0,
+      "medi": 10674.0,
+      "wana": 3089.0,
+      "penetration_pct": 96.79
+    },
+    {
+      "periode": "T4-2010",
+      "indice": 8043,
+      "total": 31982.0,
+      "pre": 30753.0,
+      "post": 1229.0,
+      "iam": 16890.0,
+      "medi": 10789.0,
+      "wana": 4303.0,
+      "penetration_pct": 101.49
+    },
+    {
+      "periode": "T1-2011",
+      "indice": 8044,
+      "total": 33375.0,
+      "pre": 32046.0,
+      "post": 1330.0,
+      "iam": 16655.0,
+      "medi": 11121.0,
+      "wana": 5600.0,
+      "penetration_pct": 104.78
+    },
+    {
+      "periode": "T2-2011",
+      "indice": 8045,
+      "total": 34975.0,
+      "pre": 33550.0,
+      "post": 1425.0,
+      "iam": 16994.0,
+      "medi": 11353.0,
+      "wana": 6628.0,
+      "penetration_pct": 108.66
+    },
+    {
+      "periode": "T3-2011",
+      "indice": 8046,
+      "total": 36150.0,
+      "pre": 34664.0,
+      "post": 1486.0,
+      "iam": 16969.0,
+      "medi": 11865.0,
+      "wana": 7317.0,
+      "penetration_pct": 112.31
+    },
+    {
+      "periode": "T4-2011",
+      "indice": 8047,
+      "total": 36554.0,
+      "pre": 34997.0,
+      "post": 1557.0,
+      "iam": 17126.0,
+      "medi": 12035.0,
+      "wana": 7393.0,
+      "penetration_pct": 113.57
+    },
+    {
+      "periode": "T1-2012",
+      "indice": 8048,
+      "total": 36239.0,
+      "pre": 34584.0,
+      "post": 1655.0,
+      "iam": 17194.0,
+      "medi": 11235.0,
+      "wana": 7810.0,
+      "penetration_pct": 112.59
+    },
+    {
+      "periode": "T2-2012",
+      "indice": 8049,
+      "total": 37422.0,
+      "pre": 35683.0,
+      "post": 1739.0,
+      "iam": 17385.0,
+      "medi": 11435.0,
+      "wana": 8602.0,
+      "penetration_pct": 115.07
+    },
+    {
+      "periode": "T3-2012",
+      "indice": 8050,
+      "total": 38287.0,
+      "pre": 36502.0,
+      "post": 1785.0,
+      "iam": 18022.0,
+      "medi": 11461.0,
+      "wana": 8804.0,
+      "penetration_pct": 117.73
+    },
+    {
+      "periode": "T4-2012",
+      "indice": 8051,
+      "total": 39016.0,
+      "pre": 37153.0,
+      "post": 1863.0,
+      "iam": 17855.0,
+      "medi": 11523.0,
+      "wana": 9638.0,
+      "penetration_pct": 119.97
+    },
+    {
+      "periode": "T1-2013",
+      "indice": 8052,
+      "total": 39517.0,
+      "pre": 37565.0,
+      "post": 1952.0,
+      "iam": 17871.0,
+      "medi": 11495.0,
+      "wana": 10150.0,
+      "penetration_pct": 121.51
+    },
+    {
+      "periode": "T2-2013",
+      "indice": 8053,
+      "total": 39991.0,
+      "pre": 38012.0,
+      "post": 1979.0,
+      "iam": 18049.0,
+      "medi": 11384.0,
+      "wana": 10559.0,
+      "penetration_pct": 121.73
+    },
+    {
+      "periode": "T3-2013",
+      "indice": 8054,
+      "total": 41324.0,
+      "pre": 39282.0,
+      "post": 2042.0,
+      "iam": 18311.0,
+      "medi": 11573.0,
+      "wana": 11440.0,
+      "penetration_pct": 125.79
+    },
+    {
+      "periode": "T4-2013",
+      "indice": 8055,
+      "total": 42424.0,
+      "pre": 40292.0,
+      "post": 2131.0,
+      "iam": 18177.0,
+      "medi": 12381.0,
+      "wana": 11866.0,
+      "penetration_pct": 129.13
+    },
+    {
+      "periode": "T1-2014",
+      "indice": 8056,
+      "total": 43380.0,
+      "pre": 41147.0,
+      "post": 2232.0,
+      "iam": 18327.0,
+      "medi": 12860.0,
+      "wana": 12192.0,
+      "penetration_pct": 132.04
+    },
+    {
+      "periode": "T2-2014",
+      "indice": 8057,
+      "total": 43294.0,
+      "pre": 41004.0,
+      "post": 2291.0,
+      "iam": 18163.0,
+      "medi": 12919.0,
+      "wana": 12213.0,
+      "penetration_pct": 130.49
+    },
+    {
+      "periode": "T3-2014",
+      "indice": 8058,
+      "total": 44258.0,
+      "pre": 41964.0,
+      "post": 2295.0,
+      "iam": 18380.0,
+      "medi": 13605.0,
+      "wana": 12273.0,
+      "penetration_pct": 133.39
+    },
+    {
+      "periode": "T4-2014",
+      "indice": 8059,
+      "total": 44115.0,
+      "pre": 41791.0,
+      "post": 2324.0,
+      "iam": 18230.0,
+      "medi": 13592.0,
+      "wana": 12293.0,
+      "penetration_pct": 132.96
+    },
+    {
+      "periode": "T1-2015",
+      "indice": 8060,
+      "total": 43387.0,
+      "pre": 41041.0,
+      "post": 2346.0,
+      "iam": 18165.0,
+      "medi": 13523.0,
+      "wana": 11699.0,
+      "penetration_pct": 128.18
+    },
+    {
+      "periode": "T2-2015",
+      "indice": 8061,
+      "total": 43010.0,
+      "pre": 40590.0,
+      "post": 2420.0,
+      "iam": 18080.0,
+      "medi": 13198.0,
+      "wana": 11732.0,
+      "penetration_pct": 127.27
+    },
+    {
+      "periode": "T3-2015",
+      "indice": 8062,
+      "total": 44449.0,
+      "pre": 41799.0,
+      "post": 2650.0,
+      "iam": 18582.0,
+      "medi": 14098.0,
+      "wana": 11770.0,
+      "penetration_pct": 131.32
+    },
+    {
+      "periode": "T4-2015",
+      "indice": 8063,
+      "total": 43080.0,
+      "pre": 40413.0,
+      "post": 2667.0,
+      "iam": 18298.0,
+      "medi": 13739.0,
+      "wana": 11043.0,
+      "penetration_pct": 127.27
+    },
+    {
+      "periode": "T1-2016",
+      "indice": 8064,
+      "total": 42064.0,
+      "pre": 39261.0,
+      "post": 2803.0,
+      "iam": 18286.0,
+      "medi": 13169.0,
+      "wana": 10608.0,
+      "penetration_pct": 124.27
+    },
+    {
+      "periode": "T2-2016",
+      "indice": 8065,
+      "total": 41440.0,
+      "pre": 38558.0,
+      "post": 2882.0,
+      "iam": 18147.0,
+      "medi": 13178.0,
+      "wana": 10115.0,
+      "penetration_pct": 122.43
+    },
+    {
+      "periode": "T3-2016",
+      "indice": 8066,
+      "total": 43341.0,
+      "pre": 40438.0,
+      "post": 2904.0,
+      "iam": 18596.0,
+      "medi": 14256.0,
+      "wana": 10490.0,
+      "penetration_pct": 128.05
+    },
+    {
+      "periode": "T4-2016",
+      "indice": 8067,
+      "total": 41514.0,
+      "pre": 38532.0,
+      "post": 2982.0,
+      "iam": 18343.0,
+      "medi": 13615.0,
+      "wana": 9556.0,
+      "penetration_pct": 122.65
+    },
+    {
+      "periode": "T1-2017",
+      "indice": 8068,
+      "total": 41785.0,
+      "pre": 38686.0,
+      "post": 3099.0,
+      "iam": 18342.0,
+      "medi": 14088.0,
+      "wana": 9355.0,
+      "penetration_pct": 123.45
+    },
+    {
+      "periode": "T2-2017",
+      "indice": 8069,
+      "total": 42052.0,
+      "pre": 38856.0,
+      "post": 3195.0,
+      "iam": 18379.0,
+      "medi": 14300.0,
+      "wana": 9372.0,
+      "penetration_pct": 120.66
+    },
+    {
+      "periode": "T3-2017",
+      "indice": 8070,
+      "total": 44250.0,
+      "pre": 41044.0,
+      "post": 3206.0,
+      "iam": 18867.0,
+      "medi": 15380.0,
+      "wana": 10002.0,
+      "penetration_pct": 126.96
+    },
+    {
+      "periode": "T4-2017",
+      "indice": 8071,
+      "total": 43916.0,
+      "pre": 40624.0,
+      "post": 3292.0,
+      "iam": 18503.0,
+      "medi": 15277.0,
+      "wana": 10136.0,
+      "penetration_pct": 126.01
+    },
+    {
+      "periode": "T1-2018",
+      "indice": 8072,
+      "total": 43693.0,
+      "pre": 40249.0,
+      "post": 3445.0,
+      "iam": 18733.0,
+      "medi": 14640.0,
+      "wana": 10320.0,
+      "penetration_pct": 125.37
+    },
+    {
+      "periode": "T2-2018",
+      "indice": 8073,
+      "total": 44027.0,
+      "pre": 40468.0,
+      "post": 3559.0,
+      "iam": 18905.0,
+      "medi": 14603.0,
+      "wana": 10519.0,
+      "penetration_pct": 125.01
+    },
+    {
+      "periode": "T3-2018",
+      "indice": 8074,
+      "total": 46041.0,
+      "pre": 42351.0,
+      "post": 3690.0,
+      "iam": 19638.0,
+      "medi": 15251.0,
+      "wana": 11152.0,
+      "penetration_pct": 130.73
+    },
+    {
+      "periode": "T4-2018",
+      "indice": 8075,
+      "total": 44738.0,
+      "pre": 40832.0,
+      "post": 3906.0,
+      "iam": 19033.0,
+      "medi": 15457.0,
+      "wana": 10248.0,
+      "penetration_pct": 127.03
+    },
+    {
+      "periode": "T1-2019",
+      "indice": 8076,
+      "total": 44730.0,
+      "pre": 40599.0,
+      "post": 4132.0,
+      "iam": 19269.0,
+      "medi": 15558.0,
+      "wana": 9903.0,
+      "penetration_pct": 127.0
+    },
+    {
+      "periode": "T2-2019",
+      "indice": 8077,
+      "total": 45213.0,
+      "pre": 40919.0,
+      "post": 4294.0,
+      "iam": 19519.0,
+      "medi": 15575.0,
+      "wana": 10119.0,
+      "penetration_pct": 127.05
+    },
+    {
+      "periode": "T3-2019",
+      "indice": 8078,
+      "total": 47503.0,
+      "pre": 43013.0,
+      "post": 4491.0,
+      "iam": 20254.0,
+      "medi": 16483.0,
+      "wana": 10767.0,
+      "penetration_pct": 133.49
+    },
+    {
+      "periode": "T4-2019",
+      "indice": 8079,
+      "total": 46667.0,
+      "pre": 41959.0,
+      "post": 4708.0,
+      "iam": 20029.0,
+      "medi": 15894.0,
+      "wana": 10743.0,
+      "penetration_pct": 131.14
+    },
+    {
+      "periode": "T1-2020",
+      "indice": 8080,
+      "total": 45874.0,
+      "pre": 40873.0,
+      "post": 5001.0,
+      "iam": 19947.0,
+      "medi": 15619.0,
+      "wana": 10307.0,
+      "penetration_pct": 128.91
+    },
+    {
+      "periode": "T2-2020",
+      "indice": 8081,
+      "total": 45516.0,
+      "pre": 40256.0,
+      "post": 5261.0,
+      "iam": 19546.0,
+      "medi": 15574.0,
+      "wana": 10396.0,
+      "penetration_pct": 126.6
+    },
+    {
+      "periode": "T3-2020",
+      "indice": 8082,
+      "total": 48072.0,
+      "pre": 42844.0,
+      "post": 5228.0,
+      "iam": 19685.0,
+      "medi": 16291.0,
+      "wana": 12096.0,
+      "penetration_pct": 133.71
+    },
+    {
+      "periode": "T4-2020",
+      "indice": 8083,
+      "total": 49421.0,
+      "pre": 43945.0,
+      "post": 5476.0,
+      "iam": 19472.0,
+      "medi": 17072.0,
+      "wana": 12878.0,
+      "penetration_pct": 137.47
+    },
+    {
+      "periode": "T1-2021",
+      "indice": 8084,
+      "total": 49473.0,
+      "pre": 43796.0,
+      "post": 5677.0,
+      "iam": 19305.0,
+      "medi": 16565.0,
+      "wana": 13602.0,
+      "penetration_pct": 137.61
+    },
+    {
+      "periode": "T2-2021",
+      "indice": 8085,
+      "total": 49241.0,
+      "pre": 43477.0,
+      "post": 5764.0,
+      "iam": 19603.0,
+      "medi": 16289.0,
+      "wana": 13349.0,
+      "penetration_pct": 135.6
+    },
+    {
+      "periode": "T3-2021",
+      "indice": 8086,
+      "total": 52012.0,
+      "pre": 46171.0,
+      "post": 5841.0,
+      "iam": 20004.0,
+      "medi": 17448.0,
+      "wana": 14560.0,
+      "penetration_pct": 143.23
+    },
+    {
+      "periode": "T4-2021",
+      "indice": 8087,
+      "total": 51334.0,
+      "pre": 45298.0,
+      "post": 6036.0,
+      "iam": 19870.0,
+      "medi": 17091.0,
+      "wana": 14373.0,
+      "penetration_pct": 141.36
+    },
+    {
+      "periode": "T1-2022",
+      "indice": 8088,
+      "total": 51287.0,
+      "pre": 45125.0,
+      "post": 6163.0,
+      "iam": 19836.0,
+      "medi": 16783.0,
+      "wana": 14669.0,
+      "penetration_pct": 141.24
+    },
+    {
+      "periode": "T2-2022",
+      "indice": 8089,
+      "total": 51553.0,
+      "pre": 45281.0,
+      "post": 6272.0,
+      "iam": 19647.0,
+      "medi": 16906.0,
+      "wana": 14999.0,
+      "penetration_pct": 140.58
+    },
+    {
+      "periode": "T3-2022",
+      "indice": 8090,
+      "total": 54635.0,
+      "pre": 48227.0,
+      "post": 6408.0,
+      "iam": 19886.0,
+      "medi": 18229.0,
+      "wana": 16519.0,
+      "penetration_pct": 148.99
+    },
+    {
+      "periode": "T4-2022",
+      "indice": 8091,
+      "total": 52898.0,
+      "pre": 46264.0,
+      "post": 6634.0,
+      "iam": 19213.0,
+      "medi": 17580.0,
+      "wana": 16105.0,
+      "penetration_pct": 144.25
+    },
+    {
+      "periode": "T1-2023",
+      "indice": 8092,
+      "total": 52879.0,
+      "pre": 46143.0,
+      "post": 6736.0,
+      "iam": 19117.0,
+      "medi": 17649.0,
+      "wana": 16114.0,
+      "penetration_pct": 144.2
+    },
+    {
+      "periode": "T2-2023",
+      "indice": 8093,
+      "total": 54117.0,
+      "pre": 47279.0,
+      "post": 6838.0,
+      "iam": 19536.0,
+      "medi": 17799.0,
+      "wana": 16781.0,
+      "penetration_pct": 146.17
+    },
+    {
+      "periode": "T3-2023",
+      "indice": 8094,
+      "total": 57296.0,
+      "pre": 50356.21,
+      "post": 6939.808,
+      "iam": 19930.0,
+      "medi": 18833.0,
+      "wana": 18534.0,
+      "penetration_pct": 154.76
+    },
+    {
+      "periode": "T4-2023",
+      "indice": 8095,
+      "total": 55873.0,
+      "pre": 48902.0,
+      "post": 6971.0,
+      "iam": 19717.0,
+      "medi": 18149.0,
+      "wana": 18006.0,
+      "penetration_pct": 150.92
+    },
+    {
+      "periode": "T1-2024",
+      "indice": 8096,
+      "total": 55233.0,
+      "pre": 48043.0,
+      "post": 7190.0,
+      "iam": 19266.0,
+      "medi": 18060.0,
+      "wana": 17907.0,
+      "penetration_pct": 149.19
+    },
+    {
+      "periode": "T2-2024",
+      "indice": 8097,
+      "total": 56932.0,
+      "pre": 49611.0,
+      "post": 7322.0,
+      "iam": 19003.0,
+      "medi": 19339.0,
+      "wana": 18591.0,
+      "penetration_pct": 152.35
+    },
+    {
+      "periode": "T3-2024",
+      "indice": 8098,
+      "total": 60245.0,
+      "pre": 52673.0,
+      "post": 7571.0,
+      "iam": 19789.0,
+      "medi": 20264.0,
+      "wana": 20191.0,
+      "penetration_pct": 161.21
+    },
+    {
+      "periode": "T4-2024",
+      "indice": 8099,
+      "total": 58286.0,
+      "pre": 50626.0,
+      "post": 7660.0,
+      "iam": 19079.0,
+      "medi": 19889.0,
+      "wana": 19318.0,
+      "penetration_pct": 158.26
+    },
+    {
+      "periode": "T1-2025",
+      "indice": 8100,
+      "total": 57389.0,
+      "pre": 49564.0,
+      "post": 7825.0,
+      "iam": 18727.0,
+      "medi": 19596.0,
+      "wana": 19066.0,
+      "penetration_pct": 155.83
+    },
+    {
+      "periode": "T2-2025",
+      "indice": 8101,
+      "total": 58777.0,
+      "pre": 50792.0,
+      "post": 7985.0,
+      "iam": 18856.0,
+      "medi": 20384.0,
+      "wana": 19536.0,
+      "penetration_pct": 159.6
+    },
+    {
+      "periode": "T3-2025",
+      "indice": 8102,
+      "total": 61139.0,
+      "pre": 52981.0,
+      "post": 8157.0,
+      "iam": 19445.0,
+      "medi": 20632.0,
+      "wana": 21062.0,
+      "penetration_pct": 166.01
+    },
+    {
+      "periode": "T4-2025",
+      "indice": 8103,
+      "total": 59163.0,
+      "pre": 50904.0,
+      "post": 8260.0,
+      "iam": 19107.0,
+      "medi": 19871.0,
+      "wana": 20185.0,
+      "penetration_pct": 160.65
+    },
+    {
+      "periode": "T1-2026",
+      "indice": 8104,
+      "total": 57173.0,
+      "pre": 48845.0,
+      "post": 8328.0,
+      "iam": 18019.0,
+      "medi": 19615.0,
+      "wana": 19540.0,
+      "penetration_pct": 154.48
+    },
+    {
+      "periode": "T2-2026",
+      "indice": 8105,
+      "total": 58943.0,
+      "pre": 50333.0,
+      "post": 8610.0,
+      "iam": 18430.0,
+      "medi": 20296.0,
+      "wana": 20216.0,
+      "penetration_pct": 158.22
+    },
+    {
+      "periode": "T3-2026",
+      "indice": 8106,
+      "total": 61657.0,
+      "pre": 52808.0,
+      "post": 8849.0,
+      "iam": 18857.0,
+      "medi": 21363.0,
+      "wana": 21437.0,
+      "penetration_pct": 165.5
+    }
+  ],
+  "test": [
+    {
+      "cible": "T4-2024",
+      "label": 58286.0,
+      "prediction": 59859.2856860165,
+      "total": 60245.0,
+      "base_saison": 55873.0
+    },
+    {
+      "cible": "T1-2025",
+      "label": 57389.0,
+      "prediction": 57870.39029643781,
+      "total": 58286.0,
+      "base_saison": 55233.0
+    },
+    {
+      "cible": "T2-2025",
+      "label": 58777.0,
+      "prediction": 57737.323255176365,
+      "total": 57389.0,
+      "base_saison": 56932.0
+    },
+    {
+      "cible": "T3-2025",
+      "label": 61139.0,
+      "prediction": 59752.604244165974,
+      "total": 58777.0,
+      "base_saison": 60245.0
+    },
+    {
+      "cible": "T4-2025",
+      "label": 59163.0,
+      "prediction": 61035.76589537462,
+      "total": 61139.0,
+      "base_saison": 58286.0
+    },
+    {
+      "cible": "T1-2026",
+      "label": 57173.0,
+      "prediction": 59043.82558542563,
+      "total": 59163.0,
+      "base_saison": 57389.0
+    },
+    {
+      "cible": "T2-2026",
+      "label": 58943.0,
+      "prediction": 57960.47244280527,
+      "total": 57173.0,
+      "base_saison": 58777.0
+    },
+    {
+      "cible": "T3-2026",
+      "label": 61657.0,
+      "prediction": 60127.74443372192,
+      "total": 58943.0,
+      "base_saison": 61139.0
+    }
+  ],
+  "entrainement": 71,
+  "effectif_test": 8,
+  "metriques": {
+    "regression": {
+      "mae": 1342.0153859231277,
+      "rmse": 1415.1505595894882
+    },
+    "persistance": {
+      "mae": 1882.0,
+      "rmse": 1952.9224895013112
+    },
+    "saisonnier": {
+      "mae": 1135.625,
+      "rmse": 1404.7166529232861
+    }
+  },
+  "validation_mae": {
+    "regression": 1451.8495805970306,
+    "persistance": 1656.0,
+    "saisonnier": 2434.25
+  },
+  "meilleur": "regression",
+  "forecast": 61500.959239138465,
+  "trimestre_prevu": "T4-2026"
+}

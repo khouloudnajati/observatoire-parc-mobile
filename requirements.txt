@@ -1,0 +1,6 @@
+pyspark==4.0.1
+openpyxl==3.1.5
+Flask>=3.1,<4
+nbclient>=0.10,<1
+ipykernel>=6,<8
+notebook>=7,<8
