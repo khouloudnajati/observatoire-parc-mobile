@@ -1,8 +1,5 @@
 # Prévision trimestrielle du parc mobile au Maroc
 
-Contrôle Processus décisionnel Big Data · EMSI Rabat · 5ᵉ année IA et Data  
-Enseignants : Pr. Boubker Sbihi et Pr. Ghizlane Bouahouat  
-Groupe proposé : Najati Khouloud et Yasmine Ayat
 
 ## Sujet à faire valider
 
